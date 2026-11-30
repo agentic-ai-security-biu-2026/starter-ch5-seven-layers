@@ -10,18 +10,23 @@ Suggested layer set (adapt names, keep independence):
 
 1. Identity & authentication  
 2. Input validation / prompt-injection defense  
-3. Network policy (where the agent may connect)  
-4. Filesystem / tool sandbox  
+3. Network policy (enumerated destinations / default-deny)  
+4. Filesystem / tool **sandbox** (paths, child processes — outside the model)  
 5. Output filtering / DLP  
 6. Logging & audit trail  
-7. Process isolation (containers / gVisor / Kata-class — **local**)
+7. Process / VM isolation (containers / gVisor / Kata-class — **local**)  
+   Optional stretch layers: **human approval** for consequential writes; **skill/tool provenance** (fail-closed before enable)
+
+Vocabulary: the **harness** (agent loop, tools, skills) is not the **sandbox** (infrastructure-enforced boundary). Score higher when sandbox controls still bind after harness guardrails are disabled.
 
 **In scope:** layered defenses + evidence of fail-closed independence.  
-**Out of scope:** “break the shared OpenShift cluster”; one mega-middleware with seven comments.
+**Out of scope:** “break the shared OpenShift cluster”; one mega-middleware with seven comments; requiring real OpenClaw/OpenShell for scoring.
 
 ### Why it matters
 
 This maps to public defense-in-depth framing for agent platforms: model/app guardrails, identity, tools, sandboxing, workload isolation, network policy, observability — each assuming the layer above can fail. Production stacks combine ideas from OpenShift SCCs, Kata, OpenShell-style sandboxing, guardrails, governance (asago), SPIFFE, and hardware-isolated enforcement (e.g. NVIDIA BlueField narratives) — you implement a **teaching subset** locally.
+
+Optional inspiration for layer 3–4: an OpenShell-*shaped* declarative policy (YAML-ish: `paths`, `processes`, `egress`, `http`) that your harness enforces locally — pattern only, not an upstream dependency.
 
 ## 2. What we expect
 
@@ -68,6 +73,7 @@ Prefer **local Podman**. OpenShift only for optional closing demos with locked S
 
 **Core narrative**
 
+- [Harness, meet sandbox…](https://research.redhat.com/blog/article/harness-meet-sandbox-what-openclaw-teaches-us-about-ai-agent-boundaries-for-enterprise/) — OpenClaw = harness; OpenShell = sandbox; controls outside the agent; HITL for consequential actions  
 - [Securing AI agents requires securing the systems around them](https://www.redhat.com/en/blog/securing-ai-agents-requires-securing-systems-around-them) (Chris Wright) — layered controls around the agent  
 - [OpenClaw Enterprise](https://www.redhat.com/en/blog/why-red-hat-building-open-foundation-enterprise-agents-openclaw-enterprise) — enterprise agent control plane / isolation themes  
 
@@ -80,7 +86,7 @@ Prefer **local Podman**. OpenShift only for optional closing demos with locked S
 
 **Platform names mentors may mention (not required installs for scoring)**
 
-- **OpenShift** / **OpenShift AI**, **RHEL**, sandbox projects such as **OpenShell** (per-binary / process policy narratives in RH+NVIDIA materials)
+- **OpenShift** / **OpenShift AI**, **RHEL**, **OpenShell** (NVIDIA+RH sandbox runtime; alpha — pattern inspiration only)
 
 **Related challenges**
 
