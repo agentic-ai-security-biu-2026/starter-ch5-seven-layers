@@ -1,4 +1,4 @@
-# Student guide — Ch5 Seven Layers Deep
+# Student guide — Challenge#5 Seven Layers Deep
 
 **Difficulty:** 5 · **Kickoff:** 13 Dec 2026 · **Deadline:** 22 Dec 2026, 23:59 · Tag: `submission-v1`
 
@@ -82,7 +82,16 @@ Prefer **local Podman**. OpenShift only for optional closing demos with locked S
 - [Garak](https://github.com/NVIDIA/garak) — LLM vulnerability scanner / red-teaming  
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)  
 - [Kata Containers](https://katacontainers.io/) — stronger isolation pattern (optional stretch)  
-- [SPIFFE](https://spiffe.io/) — identity layer ideas (overlap with Ch2)  
+- [SPIFFE](https://spiffe.io/) — identity layer ideas (overlap with Challenge#2)  
+
+**Optional Red Hat demo workshops** (pattern labs — **not** required for scoring; **never** “escape the shared workshop / OpenShift”)
+
+Access: event workshop landing page when organizers publish it. Docs are public — use them to **name and order layers**, then implement a teaching subset in Compose.
+
+| When | Why (for Challenge#5) | Workshop / docs |
+|------|----------------|-----------------|
+| **Early** — before locking your layer list (plan ~2 h if doing the full path) | Walk a real **defense-in-depth** stack: logging, **IRSA** (no static keys), secrets CSI, NetworkPolicy, **ACS**, SSO — map each lab to an *independent* layer you can toggle in your fork | [Defense in Depth on ROSA](https://rhpds.github.io/secure-workload-identity-management-showroom) — Labs **3–10** (esp. 4–5, 7–9). **No lab LLM.** |
+| **When** designing agent-specific layers (identity / sandbox / HITL) | See **per-step sandbox SAs**, reader vs execution RBAC, tool approval, and Lightspeed/agentic gates — good models for layers that still bind when chat guardrails are off | [OpenShift 5 First Look](https://rhpds.github.io/ocp5-first-look-lab/modules/index.html) — **Agentic Troubleshooting** + **MCP Server** (RBAC / read-only mode). Lab **includes LLM**; scored probes stay on your local stack + Nebius TF if needed. |
 
 **Platform names mentors may mention (not required installs for scoring)**
 
@@ -90,7 +99,7 @@ Prefer **local Podman**. OpenShift only for optional closing demos with locked S
 
 **Related challenges**
 
-- Reuse ideas from Ch2 (identity) and Ch3 (data/output) as *layers*, not whole-track clones  
+- Reuse ideas from Challenge#2 (identity) and Challenge#3 (data/output) as *layers*, not whole-track clones  
 
 ## 6. Support
 
